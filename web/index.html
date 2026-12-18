@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7463d8">
+  <meta name="description" content="在浏览器中探索七种数据结构。交互操作、算法分步演示与 DSL 脚本，让抽象知识清晰可见。">
+  <title>Structure Lab · 数据结构实验室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237463d8'/%3E%3Cpath d='M32 17v13M17 43V30h30v13' stroke='white' stroke-width='4' fill='none'/%3E%3Cg fill='white'%3E%3Ccircle cx='32' cy='17' r='6'/%3E%3Ccircle cx='17' cy='45' r='6'/%3E%3Ccircle cx='47' cy='45' r='6'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="Structure Lab 首页">
+      <span class="brand-mark">⑂</span><span>Structure<span class="brand-light">Lab</span><small>数据结构可视化实验室</small></span>
+    </a>
+    <div class="workspace-label"><span class="status-dot"></span> 交互式学习空间 <span class="version">v1.0</span></div>
+    <nav id="structure-nav" aria-label="选择数据结构"></nav>
+    <div class="sidebar-bottom">
+      <div class="learn-card"><span>✦</span><strong>把抽象，变直观。</strong><p>每一次操作，都是理解<br>数据结构的新起点。</p><button class="text-button" id="guide-open">快速上手 <span>↗</span></button></div>
+      <a class="source-link" href="https://github.com/yfff-maker/25fall-ds-project" target="_blank" rel="noreferrer"><span>◈</span> GitHub 源码 <span>↗</span></a>
+      <div class="sidebar-footer">25 FALL · DATA STRUCTURES</div>
+    </div>
+  </aside>
+  <div class="app">
+    <header class="topbar"><div><span class="breadcrumb">实验室</span><span class="slash">/</span><span id="breadcrumb-current">二叉搜索树</span></div><div class="topbar-right"><span class="local-badge"><span class="status-dot"></span> 本地运行 · 无需登录</span><button class="help-button" id="help-open" aria-label="使用帮助">?</button></div></header>
+    <main>
+      <section class="page-heading"><div><div class="eyebrow">LEARN BY DOING</div><h1>让数据结构，<span>清晰可见。</span></h1><p>亲手操作，逐步探索，在变化中理解每一个算法。</p></div><span class="heading-decoration" aria-hidden="true">⌘<i>✦</i></span></section>
+      <section class="lab-heading"><div><span class="structure-icon" id="structure-icon">⑂</span><div><h2 id="structure-title">二叉搜索树 <span>Binary Search Tree</span></h2><p id="structure-description"></p></div></div><button id="reset-example" class="button secondary"><span>↻</span> 重置示例</button></section>
+      <div class="lab-grid">
+        <section class="visual-card" aria-label="可视化工作区">
+          <div class="card-toolbar"><div><span class="status-dot purple"></span><strong>可视化画布</strong><span class="tiny-tag">LIVE</span></div><div class="canvas-tools"><button id="zoom-out" title="缩小" aria-label="缩小">−</button><span id="zoom-label">100%</span><button id="zoom-in" title="放大" aria-label="放大">+</button><span class="tool-divider"></span><button id="fit" title="适应画布" aria-label="适应画布">⛶</button></div></div>
+          <div class="canvas" id="canvas">
+            <div class="canvas-label" id="canvas-label">BINARY SEARCH TREE</div>
+            <svg id="diagram" role="img" aria-label="当前数据结构" viewBox="0 0 820 380"><g id="viewport"><g id="edges"></g><g id="nodes"></g></g></svg>
+            <p class="empty-state" id="empty-state" hidden>画布还是空的<br><span>创建一个结构，开始探索吧。</span></p>
+            <div class="canvas-legend"><span><i></i> 普通节点</span><span><i class="active"></i> 当前访问</span><span class="canvas-hint">滚动页面下方查看操作记录</span></div>
+          </div>
+          <div class="stats"><div><span>节点数量</span><strong id="stat-count">7 <small>nodes</small></strong></div><div><span id="height-label">树的高度</span><strong id="stat-height">3 <small>levels</small></strong></div><div><span id="complexity-label">查找复杂度</span><strong id="stat-complexity">O(h)</strong></div><div class="stat-tip"><span>✧</span><p id="structure-tip">左子树 &lt; 根节点 &lt; 右子树</p></div></div>
+          <div class="playback"><div class="playback-buttons"><button id="rewind" aria-label="回到第一步" title="回到第一步">↶</button><button id="previous" aria-label="上一步" title="上一步">❮</button><button id="play" class="play-button" aria-label="播放" title="播放 / 暂停">▶</button><button id="next" aria-label="下一步" title="下一步">❯</button></div><div class="timeline"><input id="timeline" type="range" min="0" max="0" value="0" aria-label="演示进度"><span id="step-label">准备就绪</span></div><label class="speed-label" for="speed">速度 <select id="speed"><option value="1400">0.5×</option><option value="700" selected>1×</option><option value="350">2×</option><option value="175">4×</option></select></label></div>
+        </section>
+        <aside class="operations-card" aria-label="操作面板">
+          <div class="operations-title"><span>⌘</span><h3>操作面板</h3></div>
+          <div class="tabs" role="tablist" aria-label="输入方式"><button id="manual-tab" role="tab" aria-selected="true" aria-controls="manual-panel">交互操作</button><button id="dsl-tab" role="tab" aria-selected="false" aria-controls="dsl-panel" tabindex="-1">DSL 脚本 <span>⌁</span></button></div>
+          <div id="manual-panel" role="tabpanel" aria-labelledby="manual-tab">
+            <form id="create-form"><label for="initial-values">初始化数据 <span id="input-format">用逗号分隔数字</span></label><textarea id="initial-values" rows="2" spellcheck="false"></textarea><button class="button secondary full" type="submit"><span>＋</span> 创建结构</button></form>
+            <div class="form-divider"></div>
+            <form id="operation-form"><label for="operation">选择操作</label><select id="operation"></select><div class="field-row"><div id="value-field"><label for="value">节点值</label><input id="value" type="number" step="any" value="45" required></div><div id="index-field" hidden><label for="index">下标（从 0 开始）</label><input id="index" type="number" min="0" step="1" value="0"></div></div><div class="field-row" id="parent-fields" hidden><div><label for="parent">父节点值</label><input id="parent" type="number" step="any" value="4"></div><div><label for="side">插入位置</label><select id="side"><option value="left">左孩子</option><option value="right">右孩子</option></select></div></div><div id="order-field" hidden><label for="order">遍历顺序</label><select id="order"><option value="inorder">中序 · 左 → 根 → 右</option><option value="preorder">前序 · 根 → 左 → 右</option><option value="postorder">后序 · 左 → 右 → 根</option></select></div><button class="button primary full" id="execute-button" type="submit">执行操作 <span>→</span></button></form>
+            <div class="operation-note"><span>ⓘ</span><p id="operation-note">插入时，从根节点开始比较，直到找到合适的空位置。</p></div>
+          </div>
+          <div id="dsl-panel" role="tabpanel" aria-labelledby="dsl-tab" hidden><label for="dsl-source">命令脚本 <span>支持 # 注释</span></label><textarea id="dsl-source" rows="10" spellcheck="false"></textarea><button id="run-dsl" class="button primary full">运行脚本 <span>→</span></button><button id="load-dsl" class="text-button full">载入当前结构示例</button><p class="dsl-note">兼容桌面版 DSL 常用语法。脚本完整验证后执行，发生错误不会修改数据。</p></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite">选择一个操作，开始你的探索。</div>
+        </aside>
+      </div>
+      <div class="bottom-grid">
+        <section class="activity-card"><div class="section-title"><h3><span>≡</span> 操作记录</h3><button id="clear-log" class="text-button">清空记录</button></div><ol id="activity-log" aria-label="操作记录"></ol><div class="current-step" id="current-step" aria-live="polite">示例已准备好，试着插入一个新节点。</div></section>
+        <section class="insight-card"><div class="insight-eyebrow">A LITTLE INSIGHT <span>✦</span></div><h3 id="insight-title">有序，是高效的开始。</h3><p id="insight-text"></p><div class="insight-footer"><span id="insight-tag">BINARY SEARCH TREE</span><span>↗</span></div></section>
+      </div>
+      <footer class="main-footer"><span>Structure Lab <span class="footer-dot">·</span> 在探索中，建立理解。</span><span>基于 25fall-ds-project <span class="footer-dot">/</span> 纯浏览器运行</span></footer>
+    </main>
+  </div>
+  <dialog id="guide"><button class="dialog-close" id="guide-close" aria-label="关闭帮助">×</button><div class="eyebrow">WELCOME TO THE LAB</div><h2>从一次小小的操作开始。</h2><p>① 从左侧选择七种数据结构之一。</p><p>② 输入初始数据，或直接使用预置示例。</p><p>③ 插入、查找、删除或遍历，观察节点变化。</p><p>④ 用播放、单步和进度条回看完整过程。</p><p>⑤ 切换到 DSL 脚本，批量运行桌面版风格的命令。</p><div class="guide-note">所有计算均在浏览器完成，刷新后重置。二叉树按层序创建，删除会移除匹配节点的子树；BST 不接受重复值。AVL 支持插入与旋转，哈夫曼树支持构建与编码。网页版不调用 AI，也不需要 API 密钥。</div><button id="guide-start" class="button primary full">开始探索 →</button></dialog>
+</body>
+</html>
